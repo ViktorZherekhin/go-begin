@@ -1,17 +1,22 @@
 package main
 
 import (
+	"encoding/json"
 	"fmt"
+	"log"
 )
 
-//var numbers []int   // это тип "slice (срез)"
-
-func algoritm_min_number(numbers []int) int {
-
-	func() {
-		fmt.Println("Это анонимная функция!")
-	}()
-
+func algoritm_min_number() int {
+	var numbers []int
+	var inpstr string
+	fmt.Println("Введите неограниченное количество целых чисел, через запятую:")
+	fmt.Scan(&inpstr)
+	inpstr = "[" + inpstr + "]"
+	err := json.Unmarshal([]byte(inpstr), &numbers) // Функция преобразования строки в массив
+	if err != nil {
+		log.Fatal("Неправильная последовательность чисел!", err)
+	}
+	//numbers := arr
 	/* 	// РАБОТА С ДВУМЕРНОЙ МАТРИЦЕЙ
 	   	matrix := make([][]int, 10)
 	   	for i := 0; i < 10; i++ {

@@ -35,11 +35,26 @@ func calcIMT2(userH float64, userW float64) (index float64) {
 }
 
 // ФУНКЦИЯ ВЫВОДА РЕЗУЛЬТАТА
-func outputResult(imt float64, result *string) {
+func outputResult(imt float64) {
+	var result string
 	fmt.Println("-----------------------------")
-	*result += fmt.Sprintf("Индекс массы тела равен %v", imt) // это называется 'dereferencing'
 
-	/* fmt.Println(result)
+	// Альтернативный способ - использовать форматированную строку
+	// передав в нее переменные:
+	//fmt.Printf("Индекс массы тела равен %v\n", imt)   // вывести как есть       '\n' - означает 'перенести строку'
+
+	result = fmt.Sprintf("Индекс массы тела равен %.0f\n", imt) // округлить до целых
+	fmt.Println(result)
+	fmt.Println("РЕЗУЛЬТАТ:")
+	if imt > 25.0 || imt == 25.0 { // это логическое "ИЛИ"
+		fmt.Println("Вам надо худеть!")
+	} else if imt < 18.4 || imt == 18.4 { // логическое "И" - &&
+		fmt.Println("Вам надо поправиться!")
+	} else {
+		fmt.Println("У вас все нормально!")
+	}
+
+	/*
 	 * fmt.Println(*result)												// это называется 'dereferencing' (получение значения по указателю?)
 	 * fmt.Println("Тип переменной result -", reflect.TypeOf(result))
 	 * fmt.Print("Индекс массы тела = \n")								// '\n' добавили, т.к. выбрана функция 'Print' (не 'Println')
@@ -48,7 +63,6 @@ func outputResult(imt float64, result *string) {
 
 // ГЛАВНАЯ ФУНКЦИЯ
 func app_imt() {
-	var result string
 
 	fmt.Println(`__ КАЛЬКУЛЯТОР ИМТ ___`)
 	userH, userW, err1 := getUserInput2() // проверка исходных данных
@@ -68,21 +82,8 @@ func app_imt() {
 
 	IMT := calcIMT2(userH, userW) // вычисление ИМТ
 
-	// Альтернативный способ - использовать форматированную строку
-	// передав в нее переменные:
-	fmt.Printf("Индекс массы тела равен %v\n", IMT)   // вывести как есть       '\n' - означает 'перенести строку'
-	fmt.Printf("Индекс массы тела равен %.0f\n", IMT) // округлить до целых
-	fmt.Println("РЕЗУЛЬТАТ:")
+	outputResult(IMT) // вывод результата
 
-	if IMT > 25.0 || IMT == 25.0 { // это логическое "ИЛИ"
-		fmt.Println("Вам надо худеть!")
-	} else if IMT < 18.4 || IMT == 18.4 { // логическое "И" - &&
-		fmt.Println("Вам надо поправиться!")
-	} else {
-		fmt.Println("У вас все нормально!")
-	}
-
-	outputResult(IMT, &result) // вывод результата
 	// это называется 'referencing'
 	// т.е. передаем не строку,
 	// а ссылку (указатель) на область в памяти - &result
